@@ -13,20 +13,20 @@ export const Card = ({ children, style, tone = 'default' }: Props) => (
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.glass,
     borderColor: colors.border,
-    borderRadius: 22,
+    borderRadius: 24,
     borderWidth: 1,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 14 },
-    shadowOpacity: 0.22,
-    shadowRadius: 28,
-    padding: 16,
+    shadowOffset: { width: 0, height: 20 },
+    shadowOpacity: 0.28,
+    shadowRadius: 36,
+    padding: 18,
   },
   secondary: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surfaceSoft,
   },
   elevated: {
-    backgroundColor: colors.elevated,
+    backgroundColor: colors.glassStrong,
   },
 });

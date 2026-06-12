@@ -67,15 +67,15 @@ export default function FinalizeSessionScreen() {
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
   },
   grid: {
     flexDirection: 'row',
     gap: 10,
   },
   note: {
-    color: colors.muted,
+    color: colors.textSecondary,
     lineHeight: 21,
   },
   error: {

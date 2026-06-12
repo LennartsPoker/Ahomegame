@@ -20,26 +20,31 @@ export const StatCard = ({ label, value, tone = 'neutral', icon }: Props) => (
 
 const styles = StyleSheet.create({
   card: {
-    alignItems: 'center',
+    alignItems: 'flex-start',
     flex: 1,
     minWidth: 96,
+    padding: 16,
   },
   icon: {
     marginBottom: 8,
   },
   label: {
-    color: colors.textSecondary,
-    fontSize: 12,
-    fontWeight: '700',
+    color: colors.muted,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.3,
+    textTransform: 'uppercase',
   },
   value: {
     color: colors.text,
-    fontSize: 26,
-    fontWeight: '900',
-    marginTop: 6,
+    fontSize: 22,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
+    letterSpacing: 0,
+    marginTop: 8,
   },
   win: {
-    color: colors.primary,
+    color: colors.positive,
   },
   loss: {
     color: colors.loss,

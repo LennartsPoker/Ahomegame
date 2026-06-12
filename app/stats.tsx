@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { DimensionValue, StyleSheet, Text, View } from 'react-native';
 import { Card } from '../src/components/Card';
+import { ScreenHeader } from '../src/components/PremiumUI';
 import { Screen } from '../src/components/Screen';
 import { StatCard } from '../src/components/StatCard';
 import { colors } from '../src/constants/theme';
@@ -65,7 +66,7 @@ export default function StatsScreen() {
 
   return (
     <Screen>
-      <Text style={styles.title}>{groupId ? 'Group Stats' : 'Statistics'}</Text>
+      <ScreenHeader eyebrow={groupId ? 'Group Vault' : 'Player Profile'} title={groupId ? 'Group Stats' : 'Statistics'} />
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {isLoading ? <Text style={styles.empty}>Loading statistics...</Text> : null}
       {!isLoading && personalStats.sessionsPlayed === 0 ? (
@@ -77,15 +78,17 @@ export default function StatsScreen() {
 
       {personalStats.sessionsPlayed > 0 ? (
         <>
-          <Text style={styles.sectionTitle}>Your Results</Text>
-          <View style={styles.grid}>
-            <StatCard
-              label="Profit/Loss"
-              value={formatMoney(personalStats.totalProfitLoss, displayCurrency)}
-              tone={personalStats.totalProfitLoss >= 0 ? 'win' : 'loss'}
-            />
-            <StatCard label="BB Result" value={formatBb(personalStats.totalBigBlinds)} tone={personalStats.totalBigBlinds >= 0 ? 'win' : 'loss'} />
-          </View>
+          <Card style={styles.lifetimeCard}>
+            <Text style={styles.metricLabel}>Lifetime Profit</Text>
+            <Text style={[styles.heroProfit, personalStats.totalProfitLoss >= 0 ? styles.win : styles.loss]}>
+              {formatMoney(personalStats.totalProfitLoss, displayCurrency)}
+            </Text>
+            <View style={styles.heroStats}>
+              <MiniStat label="BB Result" value={formatBb(personalStats.totalBigBlinds)} tone={personalStats.totalBigBlinds >= 0 ? 'win' : 'loss'} />
+              <MiniStat label="Sessions" value={`${personalStats.sessionsPlayed}`} />
+              <MiniStat label="Average" value={formatMoney(personalStats.averageProfitLossPerSession, displayCurrency)} />
+            </View>
+          </Card>
           <View style={styles.grid}>
             <StatCard label="Sessions" value={`${personalStats.sessionsPlayed}`} />
             <StatCard label="Cash Games" value={`${personalStats.cashGameSessionsPlayed}`} />
@@ -173,6 +176,15 @@ export default function StatsScreen() {
   );
 }
 
+function MiniStat({ label, value, tone = 'neutral' }: { label: string; value: string; tone?: 'neutral' | 'win' | 'loss' }) {
+  return (
+    <View style={styles.miniStat}>
+      <Text style={styles.miniLabel}>{label}</Text>
+      <Text style={[styles.miniValue, tone === 'win' && styles.win, tone === 'loss' && styles.loss]}>{value}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
@@ -203,6 +215,48 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
   },
+  lifetimeCard: {
+    gap: 14,
+    padding: 24,
+  },
+  metricLabel: {
+    color: colors.muted,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+  },
+  heroProfit: {
+    color: colors.text,
+    fontSize: 42,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
+    letterSpacing: 0,
+  },
+  heroStats: {
+    borderTopColor: colors.border,
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    paddingTop: 16,
+  },
+  miniStat: {
+    flex: 1,
+    gap: 4,
+  },
+  miniLabel: {
+    color: colors.muted,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.1,
+    textTransform: 'uppercase',
+  },
+  miniValue: {
+    color: colors.text,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
+  },
   player: {
     gap: 12,
   },
@@ -218,9 +272,11 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   chartTitle: {
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: '900',
+    color: colors.muted,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.8,
+    textTransform: 'uppercase',
   },
   chartRow: {
     gap: 8,
@@ -233,7 +289,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   chartTrack: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surfaceSoft,
     borderRadius: 8,
     height: 14,
     overflow: 'hidden',
@@ -243,16 +299,17 @@ const styles = StyleSheet.create({
     height: 14,
   },
   chartValue: {
+    fontVariant: ['tabular-nums'],
     fontWeight: '900',
   },
   chartWin: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.positive,
   },
   chartLoss: {
     backgroundColor: colors.danger,
   },
   win: {
-    color: colors.primary,
+    color: colors.positive,
   },
   loss: {
     color: colors.loss,

@@ -119,16 +119,18 @@ export default function PlayersScreen() {
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
   },
   section: {
     gap: 12,
   },
   sectionTitle: {
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: '900',
+    color: colors.muted,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.8,
+    textTransform: 'uppercase',
   },
   hintText: {
     color: colors.muted,
@@ -139,23 +141,23 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   input: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surfaceSoft,
     borderColor: colors.border,
-    borderRadius: 8,
+    borderRadius: 16,
     borderWidth: 1,
     color: colors.text,
     flex: 1,
-    fontSize: 18,
-    paddingHorizontal: 12,
+    fontSize: 17,
+    paddingHorizontal: 14,
   },
   addButton: {
     width: 92,
   },
   memberRow: {
     alignItems: 'center',
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surfaceSoft,
     borderColor: colors.border,
-    borderRadius: 8,
+    borderRadius: 16,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 10,
@@ -180,7 +182,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   role: {
-    color: colors.primary,
+    color: colors.gold,
     fontSize: 12,
     fontWeight: '900',
     textTransform: 'uppercase',

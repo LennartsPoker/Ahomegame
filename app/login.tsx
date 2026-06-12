@@ -55,7 +55,7 @@ export default function LoginScreen() {
         style={styles.input}
         value={password}
       />
-      <Button title={isSubmitting ? 'Logging in...' : 'Log In'} onPress={submit} disabled={isSubmitting} />
+      <Button title={isSubmitting ? 'Logging in...' : 'Log In'} onPress={submit} disabled={isSubmitting} style={styles.formButton} />
       {isSubmitting ? <ActivityIndicator color={colors.primary} /> : null}
       <Button title="Create New Account" onPress={() => router.replace('/signup')} variant="ghost" />
     </Screen>
@@ -65,22 +65,28 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
   },
   subtitle: {
-    color: colors.muted,
+    color: colors.textSecondary,
     lineHeight: 21,
   },
   input: {
-    backgroundColor: colors.surfaceAlt,
+    alignSelf: 'center',
+    backgroundColor: colors.surfaceSoft,
     borderColor: colors.border,
-    borderRadius: 8,
+    borderRadius: 16,
     borderWidth: 1,
     color: colors.text,
-    fontSize: 18,
+    fontSize: 17,
     minHeight: 52,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
+    width: '78%',
+  },
+  formButton: {
+    alignSelf: 'center',
+    width: '78%',
   },
   error: {
     color: colors.danger,

@@ -78,17 +78,18 @@ export default function TournamentScreen() {
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
   },
   timerCard: {
-    backgroundColor: colors.felt,
+    backgroundColor: colors.glassStrong,
     gap: 8,
   },
   level: {
-    color: colors.primary,
+    color: colors.gold,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
+    letterSpacing: 1.8,
     textAlign: 'center',
     textTransform: 'uppercase',
   },
@@ -115,7 +116,7 @@ const styles = StyleSheet.create({
   },
   playerName: {
     color: colors.text,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '800',
   },
 });

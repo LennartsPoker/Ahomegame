@@ -29,6 +29,7 @@ export const Button = ({ title, onPress, variant = 'primary', disabled, icon, st
       <Text
         style={[
           styles.label,
+          (variant === 'secondary' || variant === 'danger') && styles.lightLabel,
           (variant === 'ghost' || variant === 'dangerOutline') && styles.ghostLabel,
           variant === 'dangerOutline' && styles.dangerOutlineLabel,
         ]}
@@ -42,10 +43,10 @@ export const Button = ({ title, onPress, variant = 'primary', disabled, icon, st
 const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
-    borderRadius: 16,
-    minHeight: 48,
+    borderRadius: 18,
+    minHeight: 52,
     justifyContent: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 18,
     paddingVertical: 12,
   },
   content: {
@@ -57,12 +58,12 @@ const styles = StyleSheet.create({
   primary: {
     backgroundColor: colors.primary,
     shadowColor: colors.primary,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.22,
-    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 18 },
+    shadowOpacity: 0.24,
+    shadowRadius: 30,
   },
   secondary: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.glass,
     borderColor: colors.border,
     borderWidth: 1,
   },
@@ -84,9 +85,13 @@ const styles = StyleSheet.create({
     opacity: 0.82,
   },
   label: {
-    color: colors.text,
-    fontSize: 16,
+    color: colors.primaryForeground,
+    fontSize: 15,
     fontWeight: '800',
+    letterSpacing: 0.2,
+  },
+  lightLabel: {
+    color: colors.text,
   },
   ghostLabel: {
     color: colors.primary,

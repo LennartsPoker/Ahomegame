@@ -1,12 +1,12 @@
 import { PropsWithChildren } from 'react';
-import { ScrollView, StyleSheet, ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../constants/theme';
 
 export const Screen = ({ children, style }: PropsWithChildren<{ style?: ViewStyle }>) => (
   <SafeAreaView style={styles.safe}>
-    <ScrollView contentContainerStyle={[styles.content, style]} keyboardShouldPersistTaps="handled">
-      {children}
+    <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+      <View style={[styles.content, style]}>{children}</View>
     </ScrollView>
   </SafeAreaView>
 );
@@ -16,12 +16,17 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     flex: 1,
   },
-  content: {
-    alignSelf: 'center',
-    gap: 16,
-    maxWidth: 760,
-    padding: 16,
-    paddingBottom: 112,
+  scrollContent: {
+    alignItems: 'center',
+    flexGrow: 1,
+    paddingTop: 34,
+    paddingRight: 24,
+    paddingBottom: 118,
     width: '100%',
+  },
+  content: {
+    gap: 18,
+    maxWidth: 440,
+    width: '84%',
   },
 });

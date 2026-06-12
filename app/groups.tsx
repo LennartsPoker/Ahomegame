@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { useAuth } from '../src/auth/AuthContext';
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
-import { Avatar, Badge, BottomTabBar, Chevron, EmptyState, IconBubble, SectionHeader } from '../src/components/PremiumUI';
+import { AppIcon, Badge, BottomTabBar, Chevron, EmptyState, IconBubble, ScreenHeader, SectionHeader } from '../src/components/PremiumUI';
 import { Screen } from '../src/components/Screen';
 import { colors } from '../src/constants/theme';
 import { useAppState } from '../src/data/AppState';
@@ -72,6 +72,11 @@ export default function GroupsScreen() {
       setError(nextError instanceof Error ? nextError.message : 'Could not update invite.');
     }
   };
+  const totalCompleted = groups.reduce((sum, group) => sum + group.completedCount, 0);
+  const totalLocalActive = groups.reduce(
+    (sum, group) => sum + getActiveSessionsByGroup(sessions, group.id).length + (activeSession?.groupId === group.id ? 1 : 0),
+    0,
+  );
 
   if (!isAuthReady || !isReady || isLoading) {
     return (
@@ -84,15 +89,26 @@ export default function GroupsScreen() {
   return (
     <View style={styles.shell}>
       <Screen>
-        <View style={styles.header}>
-          <View style={styles.headerText}>
-            <Text style={styles.title}>Groups</Text>
-            <Text style={styles.subtitle}>Every poker crew linked to {user?.username ?? 'your account'}</Text>
-          </View>
-          {user ? <Avatar label={user.username} /> : null}
-        </View>
+        <ScreenHeader
+          eyebrow="Vault"
+          title="Groups"
+          trailing={
+            <Pressable accessibilityRole="button" onPress={() => router.push('/new-group')} style={styles.headerAction}>
+              <AppIcon name="plus" color={colors.gold} size={19} />
+            </Pressable>
+          }
+        />
 
-        <Button title="New Group" onPress={() => router.push('/new-group')} icon={<IconBubble icon="plus" />} />
+        <Card style={styles.summaryCard}>
+          <Text style={styles.metricLabel}>Every poker crew linked to {user?.username ?? 'your account'}</Text>
+          <View style={styles.summaryStats}>
+            <MiniStat label="Groups" value={`${groups.length}`} />
+            <MiniStat label="Active" value={`${totalLocalActive}`} />
+            <MiniStat label="Complete" value={`${totalCompleted}`} />
+          </View>
+        </Card>
+
+        <Button title="New Group" onPress={() => router.push('/new-group')} icon={<AppIcon name="plus" color={colors.primaryForeground} size={18} />} />
         {error ? <Text style={styles.error}>{error}</Text> : null}
 
         {invites.length > 0 ? (
@@ -158,6 +174,15 @@ export default function GroupsScreen() {
   );
 }
 
+function MiniStat({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.miniStat}>
+      <Text style={styles.miniLabel}>{label}</Text>
+      <Text style={styles.miniValue}>{value}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   shell: {
     backgroundColor: colors.background,
@@ -169,27 +194,47 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
   },
-  header: {
+  headerAction: {
     alignItems: 'center',
-    flexDirection: 'row',
-    gap: 14,
-    justifyContent: 'space-between',
-    paddingTop: 10,
+    backgroundColor: colors.glass,
+    borderColor: colors.border,
+    borderRadius: 999,
+    borderWidth: 1,
+    height: 42,
+    justifyContent: 'center',
+    width: 42,
   },
-  headerText: {
-    flex: 1,
+  summaryCard: {
+    gap: 16,
   },
-  title: {
-    color: colors.text,
-    fontSize: 38,
-    fontWeight: '900',
-    letterSpacing: 0,
-  },
-  subtitle: {
+  metricLabel: {
     color: colors.textSecondary,
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 4,
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  summaryStats: {
+    borderTopColor: colors.border,
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    gap: 16,
+    paddingTop: 16,
+  },
+  miniStat: {
+    flex: 1,
+    gap: 4,
+  },
+  miniLabel: {
+    color: colors.muted,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
+  miniValue: {
+    color: colors.text,
+    fontSize: 17,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
   },
   section: {
     gap: 12,
@@ -215,13 +260,13 @@ const styles = StyleSheet.create({
   groupName: {
     color: colors.text,
     flex: 1,
-    fontSize: 20,
-    fontWeight: '900',
+    fontSize: 17,
+    fontWeight: '800',
   },
   cardTitle: {
     color: colors.text,
-    fontSize: 18,
-    fontWeight: '900',
+    fontSize: 17,
+    fontWeight: '800',
   },
   cardText: {
     color: colors.textSecondary,

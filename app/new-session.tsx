@@ -79,8 +79,8 @@ export default function NewSessionScreen() {
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
   },
   segment: {
     flexDirection: 'row',
@@ -94,19 +94,20 @@ const styles = StyleSheet.create({
   },
   label: {
     color: colors.muted,
-    fontSize: 13,
-    fontWeight: '700',
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.4,
     textTransform: 'uppercase',
   },
   input: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surfaceSoft,
     borderColor: colors.border,
-    borderRadius: 8,
+    borderRadius: 16,
     borderWidth: 1,
     color: colors.text,
-    fontSize: 18,
-    minHeight: 48,
-    paddingHorizontal: 12,
+    fontSize: 17,
+    minHeight: 52,
+    paddingHorizontal: 14,
   },
   error: {
     color: colors.danger,

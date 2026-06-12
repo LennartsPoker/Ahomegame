@@ -124,7 +124,7 @@ export default function GroupDetailScreen() {
 
         {error ? <Text style={styles.error}>{error}</Text> : null}
 
-        <Button title="Start New Session" onPress={() => router.push({ pathname: '/new-session', params: { groupId } })} icon={<AppIcon name="play" color={colors.text} size={18} />} />
+        <Button title="Start New Session" onPress={() => router.push({ pathname: '/new-session', params: { groupId } })} icon={<AppIcon name="play" color={colors.primaryForeground} size={18} />} />
 
         <View style={styles.statGrid}>
           <StatCard label="Members" value={`${members.length}`} icon={<IconBubble icon="members" />} />
@@ -239,9 +239,9 @@ const styles = StyleSheet.create({
   },
   backButton: {
     alignItems: 'center',
-    backgroundColor: colors.elevated,
+    backgroundColor: colors.glass,
     borderColor: colors.border,
-    borderRadius: 18,
+    borderRadius: 999,
     borderWidth: 1,
     height: 42,
     justifyContent: 'center',
@@ -258,8 +258,8 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.text,
-    fontSize: 25,
-    fontWeight: '900',
+    fontSize: 28,
+    fontWeight: '800',
     letterSpacing: 0,
   },
   subtitle: {
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     minHeight: 62,
-    padding: 12,
+    padding: 14,
   },
   sessionTextWrap: {
     flex: 1,
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
   sessionTitle: {
     color: colors.text,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   cardText: {
     color: colors.textSecondary,

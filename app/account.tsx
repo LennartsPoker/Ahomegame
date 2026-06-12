@@ -35,19 +35,20 @@ export default function AccountScreen() {
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
   },
   label: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: '800',
+    letterSpacing: 1.5,
     textTransform: 'uppercase',
   },
   value: {
     color: colors.text,
     fontSize: 24,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 6,
   },
   secondLabel: {
@@ -60,7 +61,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   note: {
-    color: colors.muted,
+    color: colors.textSecondary,
     lineHeight: 21,
     marginTop: 12,
   },

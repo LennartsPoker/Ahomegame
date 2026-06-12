@@ -187,13 +187,25 @@ export const AppIcon = ({ name, color = colors.textSecondary, size = 24, filled 
     );
   }
 
+  if (name === 'chip') {
+    return (
+      <View style={[styles.chipIcon, { borderColor: color, borderWidth: Math.max(1.5, 2 * scale), height: 20 * scale, width: 20 * scale }]}>
+        <View style={[styles.chipCore, { borderColor: color, borderWidth: Math.max(1, 1.5 * scale), height: 8 * scale, width: 8 * scale }]} />
+        <View style={[styles.chipMark, { backgroundColor: color, top: 2 * scale }]} />
+        <View style={[styles.chipMark, { backgroundColor: color, bottom: 2 * scale }]} />
+        <View style={[styles.chipMarkSide, { backgroundColor: color, left: 2 * scale }]} />
+        <View style={[styles.chipMarkSide, { backgroundColor: color, right: 2 * scale }]} />
+      </View>
+    );
+  }
+
   const fallbackText = name === 'members' ? '2' : name === 'active' ? '1' : name === 'trophy' ? '*' : 'A';
   return <Text style={[styles.iconText, { color, fontSize: size * 0.72 }]}>{fallbackText}</Text>;
 };
 
 export const IconBubble = ({ icon, tone = 'green' }: { icon: AppIconName; tone?: 'green' | 'gold' | 'muted' }) => (
   <View style={[styles.iconBubble, tone === 'gold' && styles.goldBubble, tone === 'muted' && styles.mutedBubble]}>
-    <AppIcon name={icon} color={tone === 'gold' ? colors.gold : colors.primary} size={22} />
+    <AppIcon name={icon} color={tone === 'muted' ? colors.textSecondary : colors.gold} size={22} />
   </View>
 );
 
@@ -238,6 +250,16 @@ export const SectionHeader = ({ title, action }: { title: string; action?: React
   </View>
 );
 
+export const ScreenHeader = ({ eyebrow, title, trailing }: { eyebrow?: string; title: string; trailing?: ReactNode }) => (
+  <View style={styles.screenHeader}>
+    <View style={styles.screenTitleWrap}>
+      {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
+      <Text style={styles.screenTitle}>{title}</Text>
+    </View>
+    {trailing}
+  </View>
+);
+
 export const EmptyState = ({ title, body, action }: { title: string; body: string; action?: ReactNode }) => (
   <Card style={styles.emptyState}>
     <Text style={styles.emptyTitle}>{title}</Text>
@@ -275,8 +297,8 @@ export const BottomTabBar = ({ items }: { items: TabItem[] }) => (
   <View style={styles.tabShell}>
     {items.map((item) => (
       <Pressable key={item.label} accessibilityRole="button" onPress={() => router.push(item.route as never)} style={styles.tabItem}>
-        <View style={styles.tabIconSlot}>
-          <AppIcon name={item.icon} color={item.active ? colors.primary : colors.textSecondary} size={24} filled={item.active && item.icon === 'home'} />
+        <View style={[styles.tabIconSlot, item.active && styles.activeTabIconSlot]}>
+          <AppIcon name={item.icon} color={item.active ? colors.gold : colors.textSecondary} size={20} filled={item.active && item.icon === 'home'} />
         </View>
         <Text style={[styles.tabLabel, item.active && styles.activeTab]}>{item.label}</Text>
       </Pressable>
@@ -287,20 +309,20 @@ export const BottomTabBar = ({ items }: { items: TabItem[] }) => (
 const styles = StyleSheet.create({
   iconBubble: {
     alignItems: 'center',
-    backgroundColor: colors.primaryGlow,
-    borderColor: 'rgba(34, 197, 94, 0.42)',
-    borderRadius: 18,
+    backgroundColor: colors.goldSoft,
+    borderColor: colors.goldBorder,
+    borderRadius: 20,
     borderWidth: 1,
-    height: 38,
+    height: 40,
     justifyContent: 'center',
-    width: 38,
+    width: 40,
   },
   goldBubble: {
-    backgroundColor: 'rgba(214, 168, 79, 0.14)',
-    borderColor: 'rgba(214, 168, 79, 0.42)',
+    backgroundColor: colors.goldSoft,
+    borderColor: colors.goldBorder,
   },
   mutedBubble: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surfaceSoft,
     borderColor: colors.border,
   },
   iconText: {
@@ -311,52 +333,53 @@ const styles = StyleSheet.create({
   badge: {
     alignItems: 'center',
     borderColor: colors.border,
-    borderRadius: 14,
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 28,
     paddingHorizontal: 10,
   },
   goldBadge: {
-    backgroundColor: 'rgba(214, 168, 79, 0.1)',
-    borderColor: 'rgba(214, 168, 79, 0.5)',
+    backgroundColor: colors.goldSoft,
+    borderColor: colors.goldBorder,
   },
   greenBadge: {
-    backgroundColor: colors.primaryGlow,
-    borderColor: 'rgba(34, 197, 94, 0.42)',
+    backgroundColor: colors.positiveSoft,
+    borderColor: 'rgba(72, 213, 142, 0.36)',
   },
   dangerBadge: {
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    borderColor: 'rgba(239, 68, 68, 0.5)',
+    backgroundColor: colors.dangerSoft,
+    borderColor: 'rgba(240, 93, 69, 0.48)',
   },
   badgeText: {
     color: colors.textSecondary,
-    fontSize: 11,
-    fontWeight: '900',
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.1,
     textTransform: 'uppercase',
   },
   goldText: {
     color: colors.gold,
   },
   greenText: {
-    color: colors.primary,
+    color: colors.positive,
   },
   dangerText: {
     color: colors.danger,
   },
   avatar: {
     alignItems: 'center',
-    backgroundColor: colors.primaryGlow,
-    borderColor: 'rgba(34, 197, 94, 0.36)',
+    backgroundColor: colors.goldSoft,
+    borderColor: colors.goldBorder,
     borderWidth: 1,
     justifyContent: 'center',
   },
   goldAvatar: {
-    backgroundColor: 'rgba(214, 168, 79, 0.14)',
-    borderColor: 'rgba(214, 168, 79, 0.48)',
+    backgroundColor: colors.goldSoft,
+    borderColor: colors.goldBorder,
   },
   avatarText: {
-    color: colors.text,
+    color: colors.gold,
     fontWeight: '900',
   },
   sectionHeader: {
@@ -365,17 +388,43 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   sectionTitle: {
+    color: colors.muted,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.8,
+    textTransform: 'uppercase',
+  },
+  screenHeader: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  screenTitleWrap: {
+    flex: 1,
+    paddingRight: 16,
+  },
+  eyebrow: {
+    color: colors.gold,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 2,
+    marginBottom: 5,
+    textTransform: 'uppercase',
+  },
+  screenTitle: {
     color: colors.text,
-    fontSize: 19,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
+    letterSpacing: 0,
   },
   emptyState: {
     gap: 8,
   },
   emptyTitle: {
     color: colors.text,
-    fontSize: 18,
-    fontWeight: '900',
+    fontSize: 17,
+    fontWeight: '800',
   },
   emptyBody: {
     color: colors.textSecondary,
@@ -389,7 +438,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     minHeight: 58,
-    padding: 12,
+    padding: 14,
   },
   pressed: {
     opacity: 0.78,
@@ -400,8 +449,8 @@ const styles = StyleSheet.create({
   },
   rowTitle: {
     color: colors.text,
-    fontSize: 16,
-    fontWeight: '900',
+    fontSize: 15,
+    fontWeight: '800',
   },
   rowSubtitle: {
     color: colors.textSecondary,
@@ -415,15 +464,15 @@ const styles = StyleSheet.create({
   },
   tabShell: {
     alignSelf: 'center',
-    backgroundColor: colors.elevated,
+    backgroundColor: colors.glassStrong,
     borderColor: colors.border,
-    borderRadius: 28,
+    borderRadius: 999,
     borderWidth: 1,
     bottom: 16,
     flexDirection: 'row',
     gap: 4,
     justifyContent: 'space-between',
-    maxWidth: 760,
+    maxWidth: 400,
     minHeight: 72,
     paddingHorizontal: 10,
     paddingVertical: 8,
@@ -443,12 +492,13 @@ const styles = StyleSheet.create({
   },
   tabLabel: {
     color: colors.textSecondary,
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '700',
+    letterSpacing: 0.2,
     marginTop: 4,
   },
   activeTab: {
-    color: colors.primary,
+    color: colors.text,
   },
   homeRoof: {
     borderLeftColor: 'transparent',
@@ -568,10 +618,38 @@ const styles = StyleSheet.create({
     left: 3,
     position: 'absolute',
   },
+  chipIcon: {
+    alignItems: 'center',
+    borderRadius: 999,
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  chipCore: {
+    borderRadius: 999,
+  },
+  chipMark: {
+    alignSelf: 'center',
+    borderRadius: 1,
+    height: 3,
+    position: 'absolute',
+    width: 5,
+  },
+  chipMarkSide: {
+    borderRadius: 1,
+    height: 5,
+    position: 'absolute',
+    width: 3,
+  },
   tabIconSlot: {
     alignItems: 'center',
-    height: 26,
+    borderRadius: 999,
+    height: 30,
     justifyContent: 'center',
     width: 30,
+  },
+  activeTabIconSlot: {
+    backgroundColor: colors.goldSoft,
+    borderColor: colors.goldBorder,
+    borderWidth: 1,
   },
 });

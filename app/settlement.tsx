@@ -36,8 +36,8 @@ export default function SettlementScreen() {
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
   },
   empty: {
     color: colors.muted,
@@ -45,13 +45,14 @@ const styles = StyleSheet.create({
   },
   payment: {
     color: colors.text,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '800',
   },
   amount: {
-    color: colors.primary,
+    color: colors.gold,
     fontSize: 28,
-    fontWeight: '900',
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
     marginTop: 6,
   },
 });

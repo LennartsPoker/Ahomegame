@@ -18,9 +18,11 @@ export const TimerDisplay = ({ seconds, warning }: Props) => (
 
 const styles = StyleSheet.create({
   timer: {
-    color: colors.text,
+    color: colors.gold,
     fontSize: 72,
-    fontWeight: '900',
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
+    letterSpacing: 0,
     textAlign: 'center',
   },
   warning: {

@@ -5,6 +5,7 @@ import { useAuth } from '../src/auth/AuthContext';
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
 import {
+  AppIcon,
   Avatar,
   Badge,
   BottomTabBar,
@@ -12,6 +13,7 @@ import {
   EmptyState,
   IconBubble,
   ListRow,
+  ScreenHeader,
   SectionHeader,
 } from '../src/components/PremiumUI';
 import { Screen } from '../src/components/Screen';
@@ -71,6 +73,8 @@ export default function HomeScreen() {
     () => groups.find((group) => group.id === activeSession?.groupId)?.name ?? (activeSession?.groupId ? 'Group session' : 'Legacy session'),
     [activeSession?.groupId, groups],
   );
+  const completedCount = useMemo(() => sessions.filter((session) => session.status === 'completed').length, [sessions]);
+  const localActiveCount = useMemo(() => sessions.filter((session) => session.status === 'active').length + (activeSession ? 1 : 0), [activeSession, sessions]);
 
   const respondToInvite = async (invite: GroupInvite, response: 'accepted' | 'declined') => {
     setError(null);
@@ -97,13 +101,29 @@ export default function HomeScreen() {
   return (
     <View style={styles.shell}>
       <Screen>
-        <View style={styles.header}>
-          <View style={styles.headerText}>
-            <Text style={styles.title}>Home Game</Text>
-            <Text style={styles.subtitle}>Signed in as {user.username}</Text>
+        <ScreenHeader
+          eyebrow="Vault"
+          title="Home Game"
+          trailing={
+            <Pressable accessibilityRole="button" onPress={() => router.push('/new-group')} style={styles.headerAction}>
+              <AppIcon name="plus" color={colors.gold} size={19} />
+            </Pressable>
+          }
+        />
+
+        <Card style={styles.vaultCard}>
+          <View style={styles.vaultTopline}>
+            <Text style={styles.metricLabel}>Signed in as</Text>
+            <Avatar label={user.username} size={40} />
           </View>
-          <Avatar label={user.username} />
-        </View>
+          <Text style={styles.heroTitle}>{user.username}</Text>
+          <Text style={styles.heroSubtitle}>Crews, sessions, history, and stats in one private poker vault.</Text>
+          <View style={styles.heroStats}>
+            <MiniStat label="Crews" value={`${groups.length}`} />
+            <MiniStat label="Active" value={`${localActiveCount}`} />
+            <MiniStat label="Complete" value={`${completedCount}`} />
+          </View>
+        </Card>
 
         {activeSession ? (
           <Pressable onPress={() => router.push(activeSession.type === 'tournament' ? '/tournament' : '/cash-ledger')}>
@@ -214,6 +234,15 @@ function QuickAction({ icon, title, subtitle, onPress }: { icon: 'plus' | 'clock
   );
 }
 
+function MiniStat({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.miniStat}>
+      <Text style={styles.miniLabel}>{label}</Text>
+      <Text style={styles.miniValue}>{value}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   shell: {
     backgroundColor: colors.background,
@@ -225,27 +254,69 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
   },
-  header: {
+  headerAction: {
+    alignItems: 'center',
+    backgroundColor: colors.glass,
+    borderColor: colors.border,
+    borderRadius: 999,
+    borderWidth: 1,
+    height: 42,
+    justifyContent: 'center',
+    width: 42,
+  },
+  vaultCard: {
+    gap: 10,
+    overflow: 'hidden',
+    padding: 22,
+  },
+  vaultTopline: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 14,
     justifyContent: 'space-between',
-    paddingTop: 10,
   },
-  headerText: {
-    flex: 1,
+  metricLabel: {
+    color: colors.muted,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 2,
+    textTransform: 'uppercase',
   },
-  title: {
+  heroTitle: {
     color: colors.text,
-    fontSize: 38,
-    fontWeight: '900',
+    fontSize: 34,
+    fontWeight: '800',
     letterSpacing: 0,
   },
-  subtitle: {
+  heroSubtitle: {
     color: colors.textSecondary,
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 4,
+    fontSize: 13,
+    lineHeight: 20,
+    maxWidth: 320,
+  },
+  heroStats: {
+    borderTopColor: colors.border,
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    gap: 16,
+    marginTop: 8,
+    paddingTop: 16,
+  },
+  miniStat: {
+    flex: 1,
+    gap: 4,
+  },
+  miniLabel: {
+    color: colors.muted,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
+  miniValue: {
+    color: colors.text,
+    fontSize: 17,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
   },
   continueCard: {
     alignItems: 'center',
@@ -258,9 +329,9 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   continueTitle: {
-    color: colors.primary,
-    fontSize: 18,
-    fontWeight: '900',
+    color: colors.gold,
+    fontSize: 16,
+    fontWeight: '800',
   },
   quickGrid: {
     flexDirection: 'row',
@@ -268,7 +339,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   quickAction: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.glass,
     borderColor: colors.border,
     borderRadius: 20,
     borderWidth: 1,
@@ -279,16 +350,16 @@ const styles = StyleSheet.create({
     padding: 16,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.18,
-    shadowRadius: 18,
+    shadowOpacity: 0.22,
+    shadowRadius: 24,
   },
   pressed: {
     opacity: 0.78,
   },
   quickTitle: {
     color: colors.text,
-    fontSize: 16,
-    fontWeight: '900',
+    fontSize: 15,
+    fontWeight: '800',
   },
   quickSubtitle: {
     color: colors.textSecondary,
@@ -319,13 +390,13 @@ const styles = StyleSheet.create({
   crewName: {
     color: colors.text,
     flex: 1,
-    fontSize: 20,
-    fontWeight: '900',
+    fontSize: 17,
+    fontWeight: '800',
   },
   cardTitle: {
     color: colors.text,
-    fontSize: 18,
-    fontWeight: '900',
+    fontSize: 17,
+    fontWeight: '800',
   },
   cardText: {
     color: colors.textSecondary,

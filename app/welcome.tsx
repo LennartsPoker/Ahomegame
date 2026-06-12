@@ -36,8 +36,8 @@ export default function WelcomeScreen() {
           <Text style={styles.warning}>Supabase environment variables are missing. Add them to `.env` before testing accounts.</Text>
         </Card>
       ) : null}
-      <Button title="Create Account" onPress={() => router.push('/signup')} />
-      <Button title="Log In" onPress={() => router.push('/login')} variant="secondary" />
+      <Button title="Create Account" onPress={() => router.push('/signup')} style={styles.authButton} />
+      <Button title="Log In" onPress={() => router.push('/login')} variant="secondary" style={styles.authButton} />
     </Screen>
   );
 }
@@ -74,5 +74,9 @@ const styles = StyleSheet.create({
   warning: {
     color: colors.warning,
     lineHeight: 21,
+  },
+  authButton: {
+    alignSelf: 'center',
+    width: '78%',
   },
 });

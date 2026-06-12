@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useAuth } from '../src/auth/AuthContext';
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
+import { ScreenHeader } from '../src/components/PremiumUI';
 import { Screen } from '../src/components/Screen';
 import { colors } from '../src/constants/theme';
 import { useAppState } from '../src/data/AppState';
@@ -91,7 +92,7 @@ export default function HistoryScreen() {
 
   return (
     <Screen>
-      <Text style={styles.title}>{groupId ? 'Group History' : 'History'}</Text>
+      <ScreenHeader eyebrow={groupId ? 'Group Vault' : 'Vault'} title={groupId ? 'Group History' : 'History'} />
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {isLoading ? <Text style={styles.empty}>Loading sessions...</Text> : null}
       {!isLoading && visibleSessions.length === 0 ? (
@@ -219,6 +220,7 @@ const styles = StyleSheet.create({
   },
   session: {
     gap: 12,
+    padding: 16,
   },
   sessionSummary: {
     gap: 10,
@@ -235,11 +237,13 @@ const styles = StyleSheet.create({
   },
   sessionTitle: {
     color: colors.text,
-    fontSize: 20,
-    fontWeight: '900',
+    fontSize: 16,
+    fontWeight: '800',
   },
   meta: {
     color: colors.muted,
+    fontSize: 12,
+    lineHeight: 17,
   },
   metaStrong: {
     fontWeight: '900',
@@ -249,11 +253,13 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   result: {
-    fontSize: 20,
+    fontSize: 17,
+    fontVariant: ['tabular-nums'],
     fontWeight: '900',
   },
   bb: {
     fontSize: 13,
+    fontVariant: ['tabular-nums'],
     fontWeight: '800',
   },
   totalsRow: {
@@ -274,8 +280,10 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
   playerRow: {
-    backgroundColor: colors.surfaceAlt,
-    borderRadius: 12,
+    backgroundColor: colors.surfaceSoft,
+    borderColor: colors.border,
+    borderRadius: 16,
+    borderWidth: 1,
     gap: 4,
     padding: 12,
   },
@@ -316,7 +324,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   win: {
-    color: colors.primary,
+    color: colors.positive,
   },
   loss: {
     color: colors.loss,

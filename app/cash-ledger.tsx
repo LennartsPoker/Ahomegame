@@ -5,8 +5,8 @@ import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
 import { NumberInput } from '../src/components/NumberInput';
 import { PlayerRow } from '../src/components/PlayerRow';
+import { ScreenHeader } from '../src/components/PremiumUI';
 import { Screen } from '../src/components/Screen';
-import { StatCard } from '../src/components/StatCard';
 import { colors } from '../src/constants/theme';
 import { useAppState } from '../src/data/AppState';
 import { INPUT_LIMITS, parseBoundedNumber } from '../src/security/inputSecurity';
@@ -27,19 +27,20 @@ export default function CashLedgerScreen() {
   }
 
   const totals = getSessionTotals(activeSession);
+  const moneyInPlay = Math.max(0, totals.totalBuyIns - totals.totalCashOuts);
 
   return (
     <Screen>
-      <Text style={styles.title}>Cash Ledger</Text>
-      <View style={styles.grid}>
-        <StatCard label="Buy-ins" value={formatMoney(totals.totalBuyIns, activeSession.currency)} />
-        <StatCard label="Cash-outs" value={formatMoney(totals.totalCashOuts, activeSession.currency)} />
-      </View>
-      <StatCard
-        label="Balance Check"
-        value={formatMoney(totals.difference, activeSession.currency)}
-        tone={totals.difference === 0 ? 'win' : 'loss'}
-      />
+      <ScreenHeader eyebrow="Live Session" title={activeSession.name} />
+      <Card style={styles.potCard}>
+        <Text style={styles.metricLabel}>Money in play</Text>
+        <Text style={styles.potValue}>{formatMoney(moneyInPlay, activeSession.currency)}</Text>
+        <View style={styles.heroStats}>
+          <MiniStat label="Players" value={`${activeSession.players.length}`} />
+          <MiniStat label="Buy-ins" value={formatMoney(totals.totalBuyIns, activeSession.currency)} />
+          <MiniStat label="Balance" value={formatMoney(totals.difference, activeSession.currency)} tone={totals.difference === 0 ? 'win' : 'loss'} />
+        </View>
+      </Card>
 
       {activeSession.players.map((player) => {
         const value = amounts[player.playerId] ?? '';
@@ -62,6 +63,15 @@ export default function CashLedgerScreen() {
   );
 }
 
+function MiniStat({ label, value, tone = 'neutral' }: { label: string; value: string; tone?: 'neutral' | 'win' | 'loss' }) {
+  return (
+    <View style={styles.miniStat}>
+      <Text style={styles.miniLabel}>{label}</Text>
+      <Text style={[styles.miniValue, tone === 'win' && styles.win, tone === 'loss' && styles.loss]}>{value}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   title: {
     color: colors.text,
@@ -72,6 +82,50 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
   },
+  potCard: {
+    alignItems: 'center',
+    gap: 14,
+    padding: 24,
+  },
+  metricLabel: {
+    color: colors.gold,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+  },
+  potValue: {
+    color: colors.gold,
+    fontSize: 42,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
+    letterSpacing: 0,
+  },
+  heroStats: {
+    alignSelf: 'stretch',
+    borderTopColor: colors.border,
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    paddingTop: 16,
+  },
+  miniStat: {
+    flex: 1,
+    gap: 4,
+  },
+  miniLabel: {
+    color: colors.muted,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  miniValue: {
+    color: colors.text,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '800',
+  },
   playerCard: {
     gap: 12,
   },
@@ -81,5 +135,11 @@ const styles = StyleSheet.create({
   },
   flex: {
     flex: 1,
+  },
+  win: {
+    color: colors.positive,
+  },
+  loss: {
+    color: colors.loss,
   },
 });

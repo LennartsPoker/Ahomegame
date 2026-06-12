@@ -50,12 +50,12 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 30,
+    fontWeight: '800',
     textAlign: 'center',
   },
   clock: {
-    backgroundColor: colors.felt,
+    backgroundColor: colors.glassStrong,
     paddingVertical: 36,
   },
   stub: {
